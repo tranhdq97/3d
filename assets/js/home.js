@@ -1,54 +1,27 @@
-function catalogBase() {
-  return window.__CATALOG_ASSET_BASE__ || '/';
-}
+import {
+  catalogPageUrl,
+  escapeHtml,
+  fetchCatalog,
+  formatPrice,
+  phoneLinkHtml,
+  productPrimaryImage,
+} from './common.js';
 
-function assetUrl(relative) {
-  if (!relative) return '';
-  if (/^https?:\/\//i.test(relative)) return relative;
-  return catalogBase() + String(relative).replace(/^\//, '');
-}
-
-function catalogPageUrl(productId) {
-  const base = catalogBase();
-  const hash = productId ? `#product-${productId}` : '';
-  return `${base}catalog.html${hash}`;
-}
-
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text ?? '';
-  return div.innerHTML;
-}
-
-function formatPrice(price) {
-  if (typeof price === 'number') return `${price.toLocaleString('vi-VN')} đ`;
-  return '';
-}
-
-function phoneTel(display) {
-  if (!display) return '';
-  const digits = String(display).replace(/\D/g, '');
-  if (!digits) return '';
-  if (digits.startsWith('0')) return `tel:+84${digits.slice(1)}`;
-  return `tel:+${digits}`;
-}
-
-function productPrimaryImage(product) {
-  const colors = product.media?.colors;
-  if (Array.isArray(colors) && colors.length) {
-    const def = product.media?.defaultColor;
-    const color = colors.find((c) => c.id === def) || colors[0];
-    if (color?.image) return color.image;
-    if (Array.isArray(color?.images) && color.images[0]) return color.images[0];
+/** Product đầu tiên trong catalog có `is_background: true` dùng làm ảnh hero. */
+function findHomeBackgroundProduct(catalog) {
+  for (const category of catalog.categories || []) {
+    for (const product of category.products || []) {
+      if (product.is_background) return product;
+    }
   }
-  return product.media?.image || null;
+  return null;
 }
 
 function renderShowcaseTile(product, categoryName, options = {}) {
   const { featured = false, index = 0 } = options;
   const img = productPrimaryImage(product);
   const alt = escapeHtml(product.title || '');
-  const src = img ? escapeHtml(assetUrl(img)) : '';
+  const src = img ? escapeHtml(img) : '';
   const href = escapeHtml(catalogPageUrl(product.id));
   const price = formatPrice(product.price);
   const delay = Math.min(index, 5);
@@ -57,16 +30,62 @@ function renderShowcaseTile(product, categoryName, options = {}) {
   return `
     <a class="${classes}" href="${href}" data-reveal style="--reveal-delay:${delay * 70}ms">
       <div class="showcase-media">
-        ${src ? `<img src="${src}" alt="${alt}" loading="lazy" />` : '<div class="showcase-placeholder"></div>'}
+        ${src ? `<img src="${src}" alt="${alt}" loading="lazy" decoding="async" />` : '<div class="showcase-placeholder"></div>'}
         <div class="showcase-shine" aria-hidden="true"></div>
       </div>
       <div class="showcase-body">
         ${categoryName ? `<span class="showcase-category">${escapeHtml(categoryName)}</span>` : ''}
         <h3 class="showcase-title">${escapeHtml(product.title)}</h3>
         ${price ? `<span class="showcase-price">${escapeHtml(price)}</span>` : ''}
+        ${featured && product.description ? `<p class="showcase-desc">${escapeHtml(product.description)}</p>` : ''}
         <span class="showcase-cta">Chi tiết &amp; đặt hàng <span aria-hidden="true">→</span></span>
       </div>
     </a>
+  `;
+}
+
+function renderCustomPrint(site) {
+  const svc = site.customPrint;
+  const section = document.getElementById('home-custom-print');
+  const root = document.getElementById('home-custom-print-root');
+  if (!svc?.enabled || !section || !root) {
+    if (section) section.hidden = true;
+    return;
+  }
+
+  section.hidden = false;
+  const highlights = (svc.highlights || [])
+    .map((item) => `<li>${escapeHtml(item)}</li>`)
+    .join('');
+  const zalo = site.contact?.zaloUrl || '#';
+  const cta = svc.ctaLabel || site.contact?.ctaLabel || 'Liên hệ Zalo';
+  const catalogHref = escapeHtml(catalogPageUrl());
+  const makerUrl = svc.makerWorldUrl ? escapeHtml(svc.makerWorldUrl) : '';
+  const makerLabel = escapeHtml(svc.makerWorldLabel || 'Tìm mẫu trên MakerWorld');
+  const makerBtn = makerUrl
+    ? `<a class="home-cta-secondary home-cta-secondary--on-card" href="${makerUrl}" target="_blank" rel="noopener noreferrer">${makerLabel}</a>`
+    : '';
+
+  root.innerHTML = `
+    <div class="home-custom-print-card">
+      <div class="home-custom-print-copy">
+        <p class="home-custom-print-badge">${escapeHtml(svc.badge || 'Dịch vụ')}</p>
+        <h2 id="home-custom-print-title">${escapeHtml(svc.title || 'In 3D theo yêu cầu')}</h2>
+        <p class="home-custom-print-tagline">${escapeHtml(svc.tagline || '')}</p>
+        ${highlights ? `<ul class="home-custom-print-list">${highlights}</ul>` : ''}
+        ${svc.note ? `<p class="home-custom-print-note">${escapeHtml(svc.note)}</p>` : ''}
+        <div class="home-custom-print-actions">
+          <a class="home-cta-primary home-cta-primary--dark" href="${escapeHtml(zalo)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cta)}</a>
+          ${makerBtn}
+          <a class="home-custom-print-link" href="${catalogHref}">Xem đèn &amp; decor có sẵn</a>
+        </div>
+      </div>
+      <div class="home-custom-print-visual" aria-hidden="true">
+        <div class="home-custom-print-orbit"></div>
+        <div class="home-custom-print-chip">STL · 3MF · STEP</div>
+        <div class="home-custom-print-chip home-custom-print-chip--alt">Màu &amp; hoàn thiện</div>
+      </div>
+    </div>
   `;
 }
 
@@ -78,23 +97,20 @@ function applyContact(site) {
     const el = document.getElementById(id);
     if (el && contact.zaloUrl) {
       el.href = contact.zaloUrl;
-      el.textContent = id === 'home-cta-zalo' ? zaloLabel : zaloLabel;
+      el.textContent = zaloLabel;
     }
   }
 
   const phoneEl = document.getElementById('home-cta-phone');
   if (phoneEl && contact.phoneDisplay) {
-    const tel = phoneTel(contact.phoneDisplay);
-    phoneEl.innerHTML = tel
-      ? `<a href="${escapeHtml(tel)}">${escapeHtml(contact.phoneDisplay)}</a>`
-      : escapeHtml(contact.phoneDisplay);
+    phoneEl.innerHTML = phoneLinkHtml(contact.phoneDisplay);
   }
 
   const copy = document.getElementById('home-footer-copy');
   if (copy && site.title) copy.textContent = `© ${site.title}`;
 }
 
-function setupHero(catalog, firstProduct) {
+function setupHero(catalog, firstProduct, backgroundProduct) {
   const heroBg = document.getElementById('home-hero-bg');
   const heroProduct = document.getElementById('home-hero-product');
   const navBrand = document.getElementById('nav-brand');
@@ -104,9 +120,10 @@ function setupHero(catalog, firstProduct) {
     navBrand.href = '#home-hero';
   }
 
-  if (firstProduct?.media && heroBg) {
-    const heroImg = productPrimaryImage(firstProduct);
-    if (heroImg) heroBg.style.backgroundImage = `url("${assetUrl(heroImg)}")`;
+  const bgSource = backgroundProduct || firstProduct;
+  if (bgSource?.media && heroBg) {
+    const heroImg = productPrimaryImage(bgSource);
+    if (heroImg) heroBg.style.backgroundImage = `url("${heroImg}")`;
   }
 
   if (heroProduct && firstProduct) {
@@ -115,13 +132,26 @@ function setupHero(catalog, firstProduct) {
   }
 }
 
+function syncNavOffset() {
+  const nav = document.getElementById('home-nav');
+  if (!nav) return;
+  const h = Math.ceil(nav.getBoundingClientRect().height);
+  document.documentElement.style.setProperty('--nav-offset', `${h}px`);
+}
+
 function initScrollEffects() {
   const nav = document.getElementById('home-nav');
   const onScroll = () => {
     if (nav) nav.classList.toggle('is-scrolled', window.scrollY > 24);
+    syncNavOffset();
   };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', syncNavOffset, { passive: true });
   onScroll();
+  syncNavOffset();
+  if (document.fonts?.ready) {
+    document.fonts.ready.then(syncNavOffset);
+  }
 
   const revealEls = document.querySelectorAll('[data-reveal]');
   if (!revealEls.length) return;
@@ -156,6 +186,7 @@ function renderHome(catalog) {
   if (leadEl) leadEl.textContent = site.subtitle || '';
 
   applyContact(site);
+  renderCustomPrint(site);
 
   const products = [];
   for (const category of catalog.categories || []) {
@@ -164,7 +195,8 @@ function renderHome(catalog) {
     }
   }
 
-  setupHero(catalog, products[0]?.product);
+  const backgroundProduct = findHomeBackgroundProduct(catalog);
+  setupHero(catalog, products[0]?.product, backgroundProduct);
 
   const root = document.getElementById('home-root');
   if (!products.length) {
@@ -181,16 +213,11 @@ function renderHome(catalog) {
   initScrollEffects();
 }
 
-async function loadHome() {
-  try {
-    const res = await fetch(assetUrl('data/catalog.json'), { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    renderHome(await res.json());
-  } catch (err) {
+fetchCatalog()
+  .then(renderHome)
+  .catch((err) => {
+    console.error(err);
     document.getElementById('home-root').innerHTML =
-      `<p class="home-loading">Không tải được dữ liệu. ${escapeHtml(err.message)}</p>`;
+      '<p class="home-loading">Không tải được dữ liệu. Vui lòng tải lại trang sau ít phút.</p>';
     initScrollEffects();
-  }
-}
-
-loadHome();
+  });

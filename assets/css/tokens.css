@@ -1,0 +1,24 @@
+/* Màu, font và reset dùng chung — nạp trước CSS riêng của từng trang. */
+:root {
+  --b-ink: #5f6b49;
+  --b-ink-deep: #3d4532;
+  --b-ink-soft: #6d7a56;
+  --b-sage: #95a589;
+  --b-cream: #d8d2c6;
+  --b-cream-deep: #ece7de;
+  --b-surface: #ffffff;
+  --b-sand: #d8c6a8;
+  --b-accent: #c4a47c;
+  --b-accent-deep: #8f7348;
+  --b-text: #2f3328;
+  --b-muted: #6b7260;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}

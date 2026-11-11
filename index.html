@@ -3,42 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    window.__CATALOG_ASSET_BASE__ = (function () {
-      var host = location.hostname;
-      if (/\.github\.io$/i.test(host)) {
-        var parts = location.pathname.split('/').filter(Boolean);
-        if (parts[0]) return '/' + parts[0] + '/';
-      }
-      var path = location.pathname;
-      if (/\.html?$/i.test(path)) return path.slice(0, path.lastIndexOf('/') + 1);
-      if (path.endsWith('/')) return path;
-      if (/^\/[^/]+$/.test(path)) {
-        var page = path.slice(1).toLowerCase();
-        if (page === 'catalog' || page === 'index' || page === 'qr') return '/';
-        return path + '/';
-      }
-      return '/';
-    })();
-  </script>
   <title>Song Ngư Quán</title>
+  <meta name="description" content="Sản phẩm in 3D hoàn thiện &amp; decor độc đáo — nhận in theo yêu cầu (STL/3MF)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Song Ngư Quán" />
+  <meta property="og:description" content="Sản phẩm in 3D hoàn thiện &amp; decor độc đáo — nhận in theo yêu cầu (STL/3MF)" />
+  <meta property="og:url" content="https://songnguquan.id.vn/" />
+  <meta property="og:image" content="https://songnguquan.id.vn/images/den-noel-grid-pink.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/home.css" id="home-css" />
-  <script>
-    (function () {
-      var base = window.__CATALOG_ASSET_BASE__;
-      document.getElementById('home-css').href = base + 'assets/css/home.css?v=2';
-    })();
-  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="assets/css/home.css?v=7" />
+  <link rel="modulepreload" href="assets/js/common.js" />
+  <script type="module" src="assets/js/home.js?v=7"></script>
 </head>
 <body class="theme-home">
 
   <header class="home-nav" id="home-nav">
     <div class="home-container home-nav-inner">
       <a class="home-nav-brand" id="nav-brand" href="#">SONG NGƯ QUÁN</a>
-      <a class="home-nav-link" id="home-nav-catalog" href="catalog.html">Danh mục</a>
+      <nav class="home-nav-actions">
+        <a class="home-nav-link home-nav-link--accent" id="home-nav-custom-print" href="#home-custom-print"><span class="nav-link-short">In 3D</span><span class="nav-link-long">In theo yêu cầu</span></a>
+        <a class="home-nav-link" id="home-nav-catalog" href="catalog.html">Danh mục</a>
+      </nav>
     </div>
   </header>
 
@@ -51,10 +39,15 @@
       <p class="home-lead" id="home-lead" data-reveal>Đang tải…</p>
       <div class="home-hero-actions" data-reveal>
         <a class="home-cta-primary" id="home-hero-product" href="catalog.html">Khám phá sản phẩm</a>
+        <a class="home-cta-primary home-cta-primary--outline" id="home-hero-custom-print" href="#home-custom-print">In 3D theo yêu cầu</a>
         <a class="home-cta-secondary" id="home-catalog-link" href="catalog.html">Xem danh mục</a>
       </div>
     </div>
     <p class="home-scroll-cue" aria-hidden="true"><span>Cuộn để khám phá</span></p>
+  </section>
+
+  <section class="home-custom-print" id="home-custom-print" aria-labelledby="home-custom-print-title" hidden>
+    <div class="home-container home-custom-print-inner" id="home-custom-print-root" data-reveal></div>
   </section>
 
   <section class="home-trust" aria-label="Cam kết chất lượng">
@@ -107,19 +100,5 @@
       <a id="home-footer-zalo" href="#" target="_blank" rel="noopener noreferrer">Liên hệ Zalo</a>
     </div>
   </footer>
-
-  <script>
-    (function () {
-      var base = window.__CATALOG_ASSET_BASE__;
-      var catalogHref = base + 'catalog.html';
-      document.getElementById('home-catalog-link').href = catalogHref;
-      document.getElementById('home-nav-catalog').href = catalogHref;
-      document.getElementById('home-cta-catalog').href = catalogHref;
-      var s = document.createElement('script');
-      s.src = base + 'assets/js/home.js?v=2';
-      s.defer = true;
-      document.body.appendChild(s);
-    })();
-  </script>
 </body>
 </html>

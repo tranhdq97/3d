@@ -1,11 +1,30 @@
 {
   "site": {
     "title": "SONG NGƯ QUÁN",
-    "subtitle": "Sản phẩm in 3D hoàn thiện & Đồ decor độc đáo",
+    "subtitle": "Sản phẩm in 3D hoàn thiện & decor độc đáo — nhận in theo yêu cầu (STL/3MF)",
     "contact": {
       "zaloUrl": "https://zalo.me/0367443890",
       "phoneDisplay": "0367.443.890",
       "ctaLabel": "💬 Đặt Hàng Qua Zalo"
+    },
+    "wholesale": {
+      "title": "Bảng giá sỉ",
+      "subtitle": "Dành cho khách mua số lượng. Giá lẻ chỉ để tham khảo — nhắn Zalo để chốt đơn."
+    },
+    "customPrint": {
+      "enabled": true,
+      "badge": "Dịch vụ · Bambu Lab",
+      "title": "In 3D theo yêu cầu",
+      "tagline": "Gửi file hoặc mô tả ý tưởng — in mẫu lẻ, phụ kiện, decor & đèn theo đơn hàng của bạn.",
+      "highlights": [
+        "Nhận STL, 3MF, STEP hoặc hình ảnh tham chiếu",
+        "PETG / PLA+ · hoàn thiện mịn, màu theo yêu cầu",
+        "Báo giá & thời gian in qua Zalo — giao toàn quốc"
+      ],
+      "note": "Giá theo khối lượng nhựa, độ phức tạp và mức hoàn thiện — không bắt buộc mua sản phẩm có sẵn trong danh mục.",
+      "ctaLabel": "💬 Gửi file & báo giá Zalo",
+      "makerWorldUrl": "https://makerworld.com/",
+      "makerWorldLabel": "Tìm mẫu trên MakerWorld"
     }
   },
   "categories": [
@@ -15,36 +34,240 @@
       "description": "Đèn ngủ, trang trí phòng — hoàn thiện mịn, in từ máy Bambu Lab.",
       "products": [
         {
-          "id": "den-peitalveil",
-          "title": "Đèn Sóng Lượn Hình Hoa",
+          "id": "den-noel-grid",
+          "title": "Đèn Noel lưới ô",
+          "price": 140000,
+          "wholesalePrice": 107000,
+          "description": "Đèn decor Giáng sinh in 3D dạng lưới ô vuông xếp tầng — form cao, ánh sáng LED ấm rọi xuyên vỏ PETG trong mờ, tạo hiệu ứng phát sáng mềm như thiệp đèn handmade. Phù hợp bàn tiệc, kệ trưng bày, cửa sổ hay góc chụp ảnh mùa lễ; màu hồng nhạt trong suốt giữ nét nhẹ nhàng, sang mà vẫn rõ chủ đề Noel.",
+          "media": {
+            "defaultColor": "pink",
+            "colors": [
+              {
+                "id": "pink",
+                "name": "Hồng nhạt trong",
+                "hex": "#FF9999",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-noel-grid-pink.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": ""
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước",
+              "value": "191×191×340 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
+          ],
+          "includes": [
+            "Đế",
+            "Thân đèn",
+            "Đèn LED màu ấm 5V USB"
+          ],
+          "includesNote": "Không kèm theo củ sạc",
+          "meta": {
+            "sku": "BD-NOEL-GRID-001",
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG",
+              "Noel",
+              "Giáng sinh"
+            ]
+          },
+          "is_background": true
+        },
+        {
+          "id": "den-noel-xoay",
+          "title": "Đèn Noel xoắn ốc",
+          "price": 155000,
+          "wholesalePrice": 120000,
+          "description": "Đèn decor Giáng sinh in 3D với các nan cong xoắn ôm quanh thân — nhịp xoay mềm, ánh sáng ấm lan tỏa qua lớp vỏ trong mờ tạo cảm giác cây thông hoặc ngọn lửa nhỏ lung linh. Gọn hơn bản Grid, dễ đặt đầu giường, bàn làm việc hoặc quầy quà; hoàn thiện mịn PETG, tông hồng nhạt dịu cho không gian lễ hội và decor quanh năm.",
+          "media": {
+            "defaultColor": "pink",
+            "colors": [
+              {
+                "id": "pink",
+                "name": "Hồng nhạt trong",
+                "hex": "#FF9999",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-noel-xoay-pink.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": ""
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước",
+              "value": "170×170×320 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
+          ],
+          "includes": [
+            "Đế",
+            "Thân đèn",
+            "Đèn LED màu ấm 5V USB"
+          ],
+          "includesNote": "Không kèm theo củ sạc",
+          "meta": {
+            "sku": "BD-NOEL-XOAY-001",
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG",
+              "Noel",
+              "Giáng sinh"
+            ]
+          }
+        },
+        {
+          "id": "den-noel-cay-thong",
+          "title": "Đèn thông tầng sao",
           "price": 90000,
+          "wholesalePrice": 69000,
+          "description": "Đèn decor Giáng sinh in 3D dạng cây thông xếp tầng vảy lượn — các lớp vỏ PETG trong mờ ôm thành thân nón, ngôi sao trắng trên đỉnh và đế bí ngô trắng. Khi bật đèn LED ấm, ánh sáng xuyên vỏ làm màu thân nhạt dần ở giữa, viền vẫn giữ màu đậm, tạo khối sáng mềm như thủy tinh mờ. Hợp bàn tiệc, kệ trưng bày, đầu giường hoặc góc chụp ảnh mùa lễ.",
+          "media": {
+            "defaultColor": "sky-blue",
+            "colors": [
+              {
+                "id": "sky-blue",
+                "name": "Xanh da trời trong",
+                "hex": "#42a1ff",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-noel-cay-thong-sky-blue.jpg"
+              },
+              {
+                "id": "pink",
+                "name": "Hồng nhạt trong",
+                "hex": "#FF9999",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-noel-cay-thong-pink.jpg"
+              },
+              {
+                "id": "green",
+                "name": "Xanh lá trong",
+                "hex": "#22B14C",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-noel-cay-thong-green.jpg"
+              },
+              {
+                "id": "orange",
+                "name": "Cam trong",
+                "hex": "#FF6F00",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-noel-cay-thong-orange.jpg"
+              },
+              {
+                "id": "red",
+                "name": "Đỏ trong",
+                "hex": "#E23B3B",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-noel-cay-thong-red.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": ""
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước",
+              "value": "125×125×260 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
+          ],
+          "includes": [
+            "Đế",
+            "Thân đèn",
+            "Đèn LED màu ấm 5V USB"
+          ],
+          "includesNote": "Không kèm theo củ sạc",
+          "meta": {
+            "sku": "BD-NOEL-TREE-001",
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG",
+              "Noel",
+              "Giáng sinh"
+            ]
+          }
+        },
+        {
+          "id": "den-peitalveil",
+          "title": "Đèn chụp sóng hoa",
+          "price": 90000,
+          "wholesalePrice": 70000,
           "description": "Đèn bàn trang trí in 3D với chụp gợn sóng trong mờ, ánh sáng ấm dịu xuyên lớp vỏ, tạo điểm nhấn sang trọng cho bàn đọc sách, đầu giường hay góc làm việc. Nhiều màu vỏ để chọn theo phong cách nội thất; đế chắc, form sculptural, dễ phối không gian hiện đại và ấm cúng.",
           "media": {
             "defaultColor": "green",
             "colors": [
               {
                 "id": "green",
-                "name": "Xanh lá",
-                "hex": "#00FF00",
+                "name": "Xanh lá . đế nâu cafe",
+                "hex": "#00bf0d",
                 "translucent": true,
-                "opacity": 0.5,
-                "image": "images/petalveil-lamp-00FF00-warm-interior.jpg"
+                "opacity": 0.3,
+                "image": "images/den-peitalveil-green.jpg"
               },
               {
                 "id": "pink",
                 "name": "Hồng nhạt · đế cam tươi",
                 "hex": "#FF9999",
                 "translucent": true,
-                "opacity": 0.5,
-                "image": "images/petalveil-lamp-FF6600-FF9999-warm-interior.jpg"
+                "opacity": 0.3,
+                "image": "images/den-peitalveil-pink.jpg"
               },
               {
                 "id": "white-green-base",
                 "name": "Trắng trong · đế xanh non",
                 "hex": "#E8F5E9",
                 "translucent": true,
-                "opacity": 0.5,
-                "image": "images/petalveil-lamp-white-greenbase-warm-interior.jpg"
+                "opacity": 0.3,
+                "image": "images/den-peitalveil-white-green-base.jpg"
+              },
+              {
+                "id": "purple-black-base",
+                "name": "Tím trong · đế đen",
+                "hex": "#9B4DCC",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-peitalveil-purple-black-base.jpg"
               }
             ],
             "video": {
@@ -53,9 +276,18 @@
             }
           },
           "specs": [
-            { "label": "Kích thước", "value": "162 x 163 x 205 mm" },
-            { "label": "Chất liệu", "value": "Nhựa PETG" },
-            { "label": "Nguồn điện", "value": "Cổng USB 5V (Tiết kiệm)" }
+            {
+              "label": "Kích thước",
+              "value": "162x163x205 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
           ],
           "includes": [
             "Đế",
@@ -65,13 +297,18 @@
           "includesNote": "Không kèm theo củ sạc",
           "meta": {
             "sku": "BD-PETALVEIL-001",
-            "tags": ["đèn ngủ", "decor", "PETG"]
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG"
+            ]
           }
         },
         {
           "id": "den-sea-coral",
-          "title": "Đèn San Hô",
-          "price": 130000,
+          "title": "Đèn san hô sóng trắng",
+          "price": 135000,
+          "wholesalePrice": 103000,
           "description": "Đèn bàn trang trí in 3D với chụp gợn sóng trong mờ, ánh sáng ấm dịu xuyên lớp vỏ, tạo điểm nhấn sang trọng cho bàn đọc sách, đầu giường hay góc làm việc. Nhiều màu vỏ để chọn theo phong cách nội thất; đế chắc, form sculptural, dễ phối không gian hiện đại và ấm cúng.",
           "media": {
             "defaultColor": "be",
@@ -81,7 +318,7 @@
                 "name": "Be",
                 "hex": "#FFF7DB",
                 "translucent": false,
-                "image": "images/seacoral-lamp-white-coffeebase-warm-interior.jpg"
+                "image": "images/den-sea-coral-be.jpg"
               }
             ],
             "video": {
@@ -90,9 +327,18 @@
             }
           },
           "specs": [
-            { "label": "Kích thước", "value": "165 x 185 x 260 cm" },
-            { "label": "Chất liệu", "value": "Nhựa PETG" },
-            { "label": "Nguồn điện", "value": "Cổng USB 5V (Tiết kiệm)" }
+            {
+              "label": "Kích thước",
+              "value": "165x185x260 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
           ],
           "includes": [
             "Đế",
@@ -102,7 +348,403 @@
           "includesNote": "Không kèm theo củ sạc",
           "meta": {
             "sku": "BD-SEACORAL-001",
-            "tags": ["đèn ngủ", "decor", "PETG"]
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG"
+            ]
+          }
+        },
+        {
+          "id": "den-mos-glow-lite",
+          "title": "Đèn tulip đế xanh",
+          "price": 100000,
+          "wholesalePrice": 78000,
+          "description": "Đèn bàn trang trí in 3D với chụp gợn sóng trong mờ, ánh sáng ấm dịu xuyên lớp vỏ, tạo điểm nhấn sang trọng cho bàn đọc sách, đầu giường hay góc làm việc. Nhiều màu vỏ để chọn theo phong cách nội thất; đế chắc, form sculptural, dễ phối không gian hiện đại và ấm cúng.",
+          "media": {
+            "defaultColor": "white-green-base",
+            "colors": [
+              {
+                "id": "white-green-base",
+                "name": "Trắng trong · đế xanh",
+                "hex": "#ffffff",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-mos-glow-lite-white-green-base.jpg"
+              },
+              {
+                "id": "pink-orange-base",
+                "name": "Hồng nhạt trong · đế cam",
+                "hex": "#FF9999",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-mos-glow-lite-pink-orange-base.jpg"
+              },
+              {
+                "id": "green-coffee-base",
+                "name": "Xanh trong · đế nâu cafe",
+                "hex": "#00BF0D",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-mos-glow-lite-green-coffee-base.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": ""
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước",
+              "value": "145x145x200 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
+          ],
+          "includes": [
+            "Đế",
+            "Thân đèn",
+            "Đèn LED màu ấm 5V USB"
+          ],
+          "includesNote": "Không kèm theo củ sạc",
+          "meta": {
+            "sku": "BD-MOSGLOW-LITE-001",
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG"
+            ]
+          }
+        },
+        {
+          "id": "den-moripop",
+          "title": "Đèn sóng đế bầu",
+          "price": 155000,
+          "wholesalePrice": 120000,
+          "description": "Đèn bàn trang trí in 3D với chụp gợn sóng trong mờ, ánh sáng ấm dịu xuyên lớp vỏ, tạo điểm nhấn sang trọng cho bàn đọc sách, đầu giường hay góc làm việc. Nhiều màu vỏ để chọn theo phong cách nội thất; đế chắc, form sculptural, dễ phối không gian hiện đại và ấm cúng.",
+          "media": {
+            "defaultColor": "white-green-base",
+            "colors": [
+              {
+                "id": "white-green-base",
+                "name": "Trắng trong · đế xanh",
+                "hex": "#ffffff",
+                "translucent": true,
+                "opacity": 0.3,
+                "image": "images/den-moripop-white-green-base.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": ""
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước",
+              "value": "250x240x285 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
+          ],
+          "includes": [
+            "Đế",
+            "Thân đèn",
+            "Đèn LED màu ấm 5V USB"
+          ],
+          "includesNote": "Không kèm theo củ sạc",
+          "meta": {
+            "sku": "BD-MORIPOP-001",
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG"
+            ]
+          }
+        },
+        {
+          "id": "den-recktecking",
+          "title": "Đèn khối lưới xếp",
+          "price": 155000,
+          "wholesalePrice": 117000,
+          "description": "Đèn decor in 3D phong cách kiến trúc tầng — thân cao với các ô lưới xếp chồng, ánh sáng LED ấm rọi xuyên vỏ PETG trong mờ tạo khối sáng mềm như đèn lồng thủ công. Đế nâu cafe chắc tay, form vuông gọn (138 mm) nổi bật trên kệ, bàn thờ, đầu giường hay góc decor; hoàn thiện mịn từ máy Bambu Lab, tông be ấm dễ phối nội thất hiện đại và cổ điển.",
+          "media": {
+            "defaultColor": "be",
+            "colors": [
+              {
+                "id": "be",
+                "name": "Be · đế nâu cafe",
+                "hex": "#FFFEED",
+                "translucent": false,
+                "image": "images/den-recktecking-be.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": ""
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước",
+              "value": "138×138×200 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
+          ],
+          "includes": [
+            "Đế",
+            "Thân đèn",
+            "Đèn LED màu ấm 5V USB"
+          ],
+          "includesNote": "Không kèm theo củ sạc",
+          "meta": {
+            "sku": "BD-RECKTECKING-001",
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG"
+            ]
+          }
+        },
+        {
+          "id": "den-chum-canh-luoi",
+          "title": "Đèn chùm cánh lưới xếp",
+          "price": 155000,
+          "wholesalePrice": 117000,
+          "description": "Đèn decor in 3D form chùm ba cánh xếp tầng — bề mặt lưới ô li ti xuyên sáng, LED ấm làm vỏ be phát quang mềm như đèn ngủ handmade. Đế cam tươi nổi khối, chắc tay trên bàn kệ; size vừa (222 mm), hợp đầu giường, góc làm việc hay decor tối giản. Hoàn thiện mịn PETG từ máy Bambu Lab — bật đêm là thấy rõ hiệu ứng ánh sáng lan trong phòng tối.",
+          "media": {
+            "defaultColor": "be",
+            "colors": [
+              {
+                "id": "be",
+                "name": "Be · đế cam tươi",
+                "hex": "#FFFEED",
+                "translucent": false,
+                "image": "images/den-chum-canh-luoi-be-orange-base.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": "https://www.youtube.com/embed/ExJpi_DJnS8"
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước",
+              "value": "222×202×300 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
+          ],
+          "includes": [
+            "Đế",
+            "Thân đèn",
+            "Đèn LED màu ấm 5V USB"
+          ],
+          "includesNote": "Không kèm theo củ sạc",
+          "meta": {
+            "sku": "BD-CHUM-CANH-LUOI-001",
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG",
+              "lưới",
+              "ambient"
+            ]
+          }
+        },
+        {
+          "id": "den-ban-long-3-chan",
+          "title": "Đèn bàn lồng đèn 3 chân",
+          "price": 105000,
+          "wholesalePrice": 80000,
+          "description": "Đèn bàn in 3D lồng đèn kiểu Nhật tối giản — chụp vân gấp origami nổi khối, LED ấm làm từng mặt phát sáng dịu như đèn thủ công. Đế 3 chân nâu cafe vững trên bàn kệ; form vuông gọn (250 mm) hợp đầu giường, bàn làm việc hay góc decor Bắc Âu — bật đêm là thấy rõ hiệu ứng ánh sáng lan trong phòng tối. Hoàn thiện mịn PETG từ máy Bambu Lab.",
+          "media": {
+            "defaultColor": "be-coffee-base",
+            "colors": [
+              {
+                "id": "be-coffee-base",
+                "name": "Be · đế nâu cafe",
+                "hex": "#FFFEED",
+                "translucent": false,
+                "image": "images/den-ban-long-3-chan-be-coffee-base.jpg"
+              },
+              {
+                "id": "pink-coffee-base",
+                "name": "Hồng nhạt · đế nâu cafe",
+                "hex": "#FFCCE9",
+                "translucent": false,
+                "image": "images/den-ban-long-3-chan-pink-coffee-base.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": ""
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước",
+              "value": "250×250×275 mm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            },
+            {
+              "label": "Nguồn điện",
+              "value": "Cổng USB 5V (Tiết kiệm)"
+            }
+          ],
+          "includes": [
+            "Đế 3 chân",
+            "Chụp lồng đèn",
+            "Đèn LED màu ấm 5V USB"
+          ],
+          "includesNote": "Không kèm theo củ sạc",
+          "meta": {
+            "sku": "BD-BAN-LONG-3CHAN-001",
+            "tags": [
+              "đèn ngủ",
+              "decor",
+              "PETG",
+              "lồng đèn",
+              "đèn bàn"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "khay",
+      "name": "Khay",
+      "description": "Khay đựng hoa quả, đồ cúng ban thờ — in 3D chắc chắn.",
+      "products": [
+        {
+          "id": "khay-chuoi-ban-tho",
+          "title": "Khay nải chuối",
+          "price": 130000,
+          "wholesalePrice": 98000,
+          "description": "Khay in 3D mô hình buồng chuối đặt ban thờ — nét chuối nổi khối rõ, viền khay vững đỡ hoa quả, lễ vật hoặc đồ cúng ngày rằm, Tết. Dễ lau chùi, phù hợp ban thờ gia đình và kệ thờ dòng họ.",
+          "media": {
+            "defaultColor": "yello",
+            "colors": [
+              {
+                "id": "yello",
+                "name": "Vàng",
+                "hex": "#C9A227",
+                "translucent": false,
+                "image": "images/khay-chuoi-ban-tho-yello.jpg"
+              },
+              {
+                "id": "green",
+                "name": "Xanh lá",
+                "hex": "#30e64e",
+                "translucent": false,
+                "image": "images/khay-chuoi-ban-tho-green.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": ""
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước (mặc định)",
+              "value": "250×250×150 mm (25×25×15 cm)"
+            },
+            {
+              "label": "Tuỳ chọn khác",
+              "value": "20×20 cm ~85.000đ"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            }
+          ],
+          "includes": [
+            "Khay đựng hoa quả, đồ cúng ban thờ"
+          ],
+          "meta": {
+            "sku": "BD-KHAY-CHUOI-25-001",
+            "tags": [
+              "khay",
+              "ban thờ",
+              "chuối",
+              "PETG"
+            ]
+          }
+        },
+        {
+          "id": "khay-hoa-huong-duong",
+          "title": "Khay hoa hướng dương",
+          "price": 105000,
+          "wholesalePrice": 79000,
+          "description": "Khay in 3D hình hoa hướng dương — vành cánh vàng nổi gân xếp tròn, lòng khay nâu với mặt hạt li ti. Đựng hoa quả, kẹo, chìa khóa hoặc đồ nhỏ trên bàn ăn và kệ trang trí. Hoàn thiện PETG chắc, form tròn dễ lau, nổi bật mà vẫn gọn.",
+          "media": {
+            "defaultColor": "yellow-brown",
+            "colors": [
+              {
+                "id": "yellow-brown",
+                "name": "Vàng · tâm nâu",
+                "hex": "#F5C518",
+                "translucent": false,
+                "image": "images/khay-hoa-huong-duong-yellow-brown.jpg"
+              }
+            ],
+            "video": {
+              "type": "youtube",
+              "embedUrl": ""
+            }
+          },
+          "specs": [
+            {
+              "label": "Kích thước",
+              "value": "25×25×10 cm"
+            },
+            {
+              "label": "Chất liệu",
+              "value": "Nhựa PETG"
+            }
+          ],
+          "includes": [
+            "Khay hoa hướng dương"
+          ],
+          "meta": {
+            "sku": "BD-KHAY-HUONG-DUONG-001",
+            "tags": [
+              "khay",
+              "hướng dương",
+              "decor",
+              "PETG"
+            ]
           }
         }
       ]

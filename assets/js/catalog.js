@@ -1,52 +1,18 @@
-function catalogBase() {
-  return window.__CATALOG_ASSET_BASE__ || '/';
-}
-
-function assetUrl(relative) {
-  if (!relative) return '';
-  if (/^https?:\/\//i.test(relative)) return relative;
-  return catalogBase() + String(relative).replace(/^\//, '');
-}
-
-const CATALOG_URL = assetUrl('data/catalog.json');
+import {
+  escapeHtml,
+  fetchCatalog,
+  findColorById,
+  formatPrice,
+  getColorImage,
+  getDefaultColorId,
+  getProductColors,
+  productPrimaryImage,
+  renderSiteFooter,
+} from './common.js';
 
 const PHOTO_TAB_ICON = `<svg class="tab-icon tab-icon-stroke" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="8.75" cy="10.25" r="1.75" fill="currentColor" stroke="none"/><path d="M21 16.25 14.5 10.5a1.1 1.1 0 0 0-1.45-.02L3 17.5"/></svg>`;
 
 const YOUTUBE_TAB_ICON = `<svg class="tab-icon tab-icon-youtube" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`;
-
-function getProductColors(product) {
-  const colors = product.media?.colors;
-  if (Array.isArray(colors) && colors.length) return colors;
-  if (product.media?.image) {
-    return [{ id: 'default', name: '', hex: null, image: product.media.image }];
-  }
-  return [];
-}
-
-function getDefaultColorId(product) {
-  const colors = getProductColors(product);
-  const preferred = product.media?.defaultColor;
-  if (preferred && colors.some((c) => c.id === preferred)) return preferred;
-  return colors[0]?.id || null;
-}
-
-function findColorById(product, colorId) {
-  return getProductColors(product).find((c) => c.id === colorId) || null;
-}
-
-function getColorImage(color) {
-  if (!color) return null;
-  if (color.image) return color.image;
-  if (Array.isArray(color.images) && color.images[0]) return color.images[0];
-  return null;
-}
-
-function productPrimaryImage(product) {
-  const color = findColorById(product, getDefaultColorId(product));
-  const src = getColorImage(color);
-  if (src) return src;
-  return product.media?.image || null;
-}
 
 function sanitizeHex(hex) {
   if (!hex || typeof hex !== 'string') return '#cccccc';
@@ -59,21 +25,8 @@ function mediaLabel(product) {
   return product.title || '';
 }
 
-function formatPrice(product) {
-  if (typeof product.price === 'number') {
-    return `${product.price.toLocaleString('vi-VN')} đ`;
-  }
-  return '';
-}
-
 function hasYoutubeVideo(product) {
   return Boolean(product.media?.video?.embedUrl);
-}
-
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text ?? '';
-  return div.innerHTML;
 }
 
 function buildPhotoMarkup(product, imageSrc) {
@@ -83,7 +36,7 @@ function buildPhotoMarkup(product, imageSrc) {
     return buildMediaFallbackMarkup(product);
   }
   const alt = label;
-  return `<img src="${escapeHtml(assetUrl(src))}" alt="${alt}" loading="lazy" />`;
+  return `<img src="${escapeHtml(src)}" alt="${alt}" loading="lazy" decoding="async" />`;
 }
 
 function renderColorSwatches(product) {
@@ -145,8 +98,7 @@ function renderIncludes(product) {
 
 function renderSpecsCompact(specs) {
   if (!specs?.length) return '';
-  const top = specs.slice(0, 2);
-  const items = top
+  const items = specs
     .map(
       (s) => `<li>${escapeHtml(s.label)}: <strong>${escapeHtml(s.value)}</strong></li>`
     )
@@ -157,7 +109,7 @@ function renderSpecsCompact(specs) {
 function renderProductCard(product, contact) {
   const cardId = `product-${product.id}`;
   const zaloUrl = escapeHtml(contact.zaloUrl || '#');
-  const priceHtml = formatPrice(product);
+  const priceHtml = formatPrice(product.price);
 
   return `
     <article class="product-card" id="${escapeHtml(cardId)}" data-product-id="${escapeHtml(product.id)}">
@@ -185,7 +137,7 @@ function renderCategorySection(category, contact) {
   const sectionId = `category-${category.id}`;
   const productsHtml = category.products?.length
     ? category.products.map((p) => renderProductCard(p, contact)).join('')
-    : '<p class="category-empty">Chưa có sản phẩm trong danh mục này. Thêm object vào <code>products</code> trong file JSON.</p>';
+    : '<p class="category-empty">Chưa có sản phẩm trong danh mục này.</p>';
 
   return `
     <section class="category-section" id="${escapeHtml(sectionId)}" data-category-id="${escapeHtml(category.id)}">
@@ -352,41 +304,49 @@ function findProductById(catalog, productId) {
   return null;
 }
 
-function phoneTel(display) {
-  if (!display) return '';
-  const digits = String(display).replace(/\D/g, '');
-  if (!digits) return '';
-  if (digits.startsWith('0')) return `tel:+84${digits.slice(1)}`;
-  return `tel:+${digits}`;
-}
-
-function renderSiteFooter(site) {
-  const contact = site.contact || {};
-  const brand = document.getElementById('footer-brand');
-  const tagline = document.getElementById('footer-tagline');
-  const phone = document.getElementById('footer-phone');
-  const zalo = document.getElementById('footer-zalo');
-
-  if (brand) brand.textContent = site.title || brand.textContent;
-  if (tagline) tagline.textContent = site.subtitle || '';
-
-  if (phone && contact.phoneDisplay) {
-    const tel = phoneTel(contact.phoneDisplay);
-    phone.innerHTML = tel
-      ? `📞 <a href="${escapeHtml(tel)}">${escapeHtml(contact.phoneDisplay)}</a>`
-      : escapeHtml(contact.phoneDisplay);
+function renderCustomPrintPromo(site) {
+  const svc = site.customPrint;
+  const promo = document.getElementById('custom-print-promo');
+  if (!svc?.enabled || !promo) {
+    if (promo) promo.hidden = true;
+    return;
   }
 
-  if (zalo && contact.zaloUrl) {
-    zalo.href = contact.zaloUrl;
-    zalo.textContent = contact.ctaLabel || 'Liên hệ Zalo';
-  }
+  promo.hidden = false;
+  const highlights = (svc.highlights || [])
+    .slice(0, 3)
+    .map((item) => `<span class="custom-print-promo-pill">${escapeHtml(item)}</span>`)
+    .join('');
+  const zalo = site.contact?.zaloUrl || '#';
+  const cta = svc.ctaLabel || site.contact?.ctaLabel || 'Liên hệ Zalo';
+  const makerUrl = svc.makerWorldUrl ? escapeHtml(svc.makerWorldUrl) : '';
+  const makerLabel = escapeHtml(svc.makerWorldLabel || 'MakerWorld');
+  const makerLink = makerUrl
+    ? `<a class="custom-print-promo-maker" href="${makerUrl}" target="_blank" rel="noopener noreferrer">${makerLabel}</a>`
+    : '';
+
+  promo.innerHTML = `
+    <div class="catalog-container custom-print-promo-inner">
+      <div class="custom-print-promo-text">
+        <p class="custom-print-promo-eyebrow">${escapeHtml(svc.badge || 'Dịch vụ')}</p>
+        <h2 class="custom-print-promo-title">${escapeHtml(svc.title || 'In 3D theo yêu cầu')}</h2>
+        <p class="custom-print-promo-lead">${escapeHtml(svc.tagline || '')}</p>
+      </div>
+      ${highlights ? `<div class="custom-print-promo-pills">${highlights}</div>` : ''}
+      <div class="custom-print-promo-ctas">
+        <a class="custom-print-promo-cta" href="${escapeHtml(zalo)}" target="_blank" rel="noopener noreferrer">${escapeHtml(cta)}</a>
+        ${makerLink}
+      </div>
+    </div>
+  `;
 }
 
 function renderCatalog(catalog) {
   const root = document.getElementById('catalog-root');
   const site = catalog.site || {};
   const contact = site.contact || {};
+
+  renderCustomPrintPromo(site);
 
   document.title = site.title ? `${site.title} - Sản Phẩm In 3D` : document.title;
 
@@ -463,27 +423,14 @@ function initPinnedCategoryBar() {
   setPinned(intro.getBoundingClientRect().bottom < 0);
 }
 
-function showLoadError(message) {
-  const root = document.getElementById('catalog-root');
-  root.innerHTML = `
+function showLoadError(err) {
+  console.error(err);
+  document.getElementById('catalog-root').innerHTML = `
     <div class="catalog-error">
       <strong>Không tải được danh mục</strong>
-      <p>${escapeHtml(message)}</p>
-      <code>${escapeHtml(CATALOG_URL)}</code>
-      <p style="margin-top:12px;font-size:14px;color:#64748b">Local: <code>npx serve .</code> — GitHub Pages: đợi 1–2 phút sau push, hard refresh (Cmd+Shift+R).</p>
+      <p>Vui lòng tải lại trang sau ít phút.</p>
     </div>
   `;
 }
 
-async function loadCatalog() {
-  try {
-    const res = await fetch(CATALOG_URL, { cache: 'no-store' });
-    if (!res.ok) throw new Error(`HTTP ${res.status} — ${CATALOG_URL}`);
-    const catalog = await res.json();
-    renderCatalog(catalog);
-  } catch (err) {
-    showLoadError(err.message || 'Lỗi không xác định');
-  }
-}
-
-loadCatalog();
+fetchCatalog().then(renderCatalog).catch(showLoadError);

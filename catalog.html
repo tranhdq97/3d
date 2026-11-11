@@ -3,41 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <script>
-    window.__CATALOG_ASSET_BASE__ = (function () {
-      var host = location.hostname;
-      if (/\.github\.io$/i.test(host)) {
-        var parts = location.pathname.split('/').filter(Boolean);
-        if (parts[0]) return '/' + parts[0] + '/';
-      }
-      var path = location.pathname;
-      if (/\.html?$/i.test(path)) return path.slice(0, path.lastIndexOf('/') + 1);
-      if (path.endsWith('/')) return path;
-      if (/^\/[^/]+$/.test(path)) {
-        var page = path.slice(1).toLowerCase();
-        if (page === 'catalog' || page === 'index' || page === 'qr') return '/';
-        return path + '/';
-      }
-      return '/';
-    })();
-  </script>
   <title>Danh mục — Song Ngư Quán</title>
-  <style>
-    body.theme-b { margin: 0; font-family: system-ui, sans-serif; background: #d8d2c6; }
-    .site-intro-band { background: #5f6b49; color: #fff; padding: 16px 0 14px; }
-    .site-bar { background: #5f6b49; }
-    .catalog-loading { text-align: center; padding: 2rem; color: #6b6560; }
-  </style>
+  <meta name="description" content="Sản phẩm in 3D hoàn thiện &amp; decor độc đáo — nhận in theo yêu cầu (STL/3MF)" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Danh mục — Song Ngư Quán" />
+  <meta property="og:description" content="Sản phẩm in 3D hoàn thiện &amp; decor độc đáo — nhận in theo yêu cầu (STL/3MF)" />
+  <meta property="og:url" content="https://songnguquan.id.vn/catalog" />
+  <meta property="og:image" content="https://songnguquan.id.vn/images/den-noel-grid-pink.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/catalog.css" id="catalog-css" />
-  <script>
-    (function () {
-      var base = window.__CATALOG_ASSET_BASE__;
-      document.getElementById('catalog-css').href = base + 'assets/css/catalog.css?v=25';
-    })();
-  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=1" />
+  <link rel="stylesheet" href="assets/css/catalog.css?v=28" />
+  <link rel="modulepreload" href="assets/js/common.js" />
+  <script type="module" src="assets/js/catalog.js?v=28"></script>
 </head>
 <body class="theme-b theme-catalog">
 
@@ -58,6 +37,8 @@
       </nav>
     </div>
   </header>
+
+  <aside class="custom-print-promo" id="custom-print-promo" hidden aria-label="In 3D theo yêu cầu"></aside>
 
   <div class="catalog-container catalog-main">
     <main id="catalog-root">
@@ -81,25 +62,5 @@
   <noscript>
     <p style="text-align:center;padding:2rem">Trang cần bật JavaScript để hiển thị danh mục.</p>
   </noscript>
-
-  <script>
-    (function () {
-      var base = window.__CATALOG_ASSET_BASE__;
-      var back = document.getElementById('back-home');
-      if (back) back.href = base + 'index.html';
-      var s = document.createElement('script');
-      s.src = base + 'assets/js/catalog.js?v=25';
-      s.defer = true;
-      s.onerror = function () {
-        var root = document.getElementById('catalog-root');
-        if (root) {
-          root.innerHTML =
-            '<div class="catalog-error"><strong>Không tải được catalog.js</strong><p>URL: ' +
-            s.src + '</p></div>';
-        }
-      };
-      document.body.appendChild(s);
-    })();
-  </script>
 </body>
 </html>
